@@ -1,0 +1,19 @@
+name: Checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch: # a Run button on the Actions page
+permissions:
+  contents: read
+jobs:
+  hacs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: hacs/action@main
+        with:
+          category: plugin
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --check dist/person-checkin-card.js
